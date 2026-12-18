@@ -1,8 +1,18 @@
 package com.example.moviebooking.DTO.RequestDTO;
 
+import jakarta.validation.constraints.NotBlank;
+
 public class MovieRequestDTO 
 {
-    private String title,description,genre;
+    @NotBlank(message="Movie title cannot be empty")
+    private String title;
+
+    @NotBlank(message="Movie description cannot be empty")
+    private String description;
+
+    @NotBlank(message="Movie genre cannot be empty")
+    private String genre;
+
     public MovieRequestDTO(String title,String description,String genre)
     {
         this.title=title;

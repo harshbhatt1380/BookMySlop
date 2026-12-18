@@ -15,13 +15,17 @@ public class User
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
+
     @NotBlank(message = "username cannot be blank")
     private String name;
+
     @NotBlank(message = "Password cannot be blank")
     private String password;
+
     @Column(unique = true)
     @NotBlank(message = "Email cannot be blank")
     private String email;
+    
     @Column(unique=true)
     @NotBlank(message = "Contact number cannot be blank")
     private String contactNo;

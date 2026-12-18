@@ -8,10 +8,13 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.moviebooking.DTO.RequestDTO.MovieRequestDTO;
+import com.example.moviebooking.DTO.ResponseDTO.MovieListResponseDTO;
 import com.example.moviebooking.DTO.ResponseDTO.MovieResponseDTO;
 import com.example.moviebooking.service.MovieService;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
 
@@ -27,38 +30,46 @@ public class MovieController
         this.movieService=movieService;
     }
 
-    @PostMapping("/create")
+    //needs work
+    @PostMapping
     public ResponseEntity<MovieResponseDTO> createMovie(@RequestBody MovieRequestDTO movieReq)
     {
         MovieResponseDTO response = movieService.createMovie(movieReq.getTitle(), movieReq.getDescription(), movieReq.getGenre());
         return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
 
-    @PutMapping("/{title}")
-    public ResponseEntity<MovieResponseDTO> searchMovie(@PathVariable String title)
+    @GetMapping
+    public ResponseEntity<MovieListResponseDTO> searchAllMovie()
+    {
+        MovieListResponseDTO response = movieService.searchAllMovies();
+        return new ResponseEntity<>(response, HttpStatus.OK);
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<MovieResponseDTO> searchMovie(@PathVariable Integer id)
+    {
+        MovieResponseDTO response = movieService.searchMovieById(id);
+        return new ResponseEntity<>(response, HttpStatus.OK);
+    }
+
+    @GetMapping("/search")
+    public ResponseEntity<MovieResponseDTO> searchMovieByTitle(@RequestParam String title)
     {
         MovieResponseDTO response = movieService.searchMovieByTitle(title);
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
 
-    @PutMapping("/{title}/title")
-    public ResponseEntity<MovieResponseDTO> updateMovieTitle(@PathVariable String title,@RequestParam String newTitle)
+    @PutMapping("/{id}/update")
+    public ResponseEntity<MovieResponseDTO> updateMovieDetails(@PathVariable Integer id,@RequestBody MovieRequestDTO movieReq)
     {
-        MovieResponseDTO response = movieService.updateMovieTitle(title,newTitle);
+        MovieResponseDTO response = movieService.updateMovieDetails(id,movieReq.getTitle(),movieReq.getDescription(),movieReq.getGenre());
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
 
-    @PutMapping("/{title}/description")
-    public ResponseEntity<MovieResponseDTO> updateMovieDescription(@PathVariable String title,@RequestParam String description)
+    @DeleteMapping("/{id}")
+    public ResponseEntity<MovieResponseDTO> deleteMovie(@PathVariable Integer id)
     {
-        MovieResponseDTO response = movieService.updateMovieDescription(title,description);
+        MovieResponseDTO response = movieService.deleteMovie(id);
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
-
-    @PutMapping("/{title}/genre")
-    public ResponseEntity<MovieResponseDTO> updateMovieGenre(@PathVariable String title,@RequestParam String genre)
-    {
-        MovieResponseDTO response = movieService.updateMovieGenre(title,genre);
-        return new ResponseEntity<>(response, HttpStatus.OK);
-    } 
 }

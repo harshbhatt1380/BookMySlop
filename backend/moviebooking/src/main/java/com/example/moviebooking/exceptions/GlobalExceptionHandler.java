@@ -17,9 +17,16 @@ public class GlobalExceptionHandler
         return new ErrorResponse(false,ex.getMessage());
     }
 
-    @ExceptionHandler(value = MovieException.class)
+    @ExceptionHandler(value = MovieNotFoundException.class)
     @ResponseStatus(HttpStatus.NOT_FOUND)
-    public ErrorResponse handleMovieException(MovieException ex)
+    public ErrorResponse handleMovieNotFoundException(MovieNotFoundException ex)
+    {
+        return new ErrorResponse(false,ex.getMessage());
+    }
+
+    @ExceptionHandler(value = MovieAlreadyExistsException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public ErrorResponse handleMovieAlreadyExistsException(MovieAlreadyExistsException ex)
     {
         return new ErrorResponse(false,ex.getMessage());
     }

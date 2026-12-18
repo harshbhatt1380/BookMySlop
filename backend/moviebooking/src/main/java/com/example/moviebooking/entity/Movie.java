@@ -5,16 +5,23 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.validation.constraints.NotBlank;
 
 @Entity 
 public class Movie 
 {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    public Integer id;
+    private Integer id;
+
     @Column(unique = true)
+    @NotBlank(message = "Title cannot be blank")
     private String title;
+
+    @NotBlank(message = "Description cannot be blank")
     private String description;
+
+    @NotBlank(message = "Genre cannot be blank")
     private String genre;
     
     public Movie(String title,String description,String genre)
@@ -57,5 +64,10 @@ public class Movie
     public void setGenre(String genre)
     {
         this.genre=genre;
+    }
+
+    public Integer getId()
+    {
+        return id;
     }
 }

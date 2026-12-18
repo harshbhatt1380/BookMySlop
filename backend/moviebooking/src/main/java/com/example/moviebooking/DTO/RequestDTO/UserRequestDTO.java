@@ -1,10 +1,19 @@
 package com.example.moviebooking.DTO.RequestDTO;
 
+import jakarta.validation.constraints.NotBlank;
+
 public class UserRequestDTO 
 {
+    @NotBlank(message="username cannot be blank")
     private String name;
+
+    @NotBlank(message="password cannot be blank")
     private String password;
+
+    @NotBlank(message="email cannot be blank")
     private String email;
+
+    @NotBlank(message = "contact number cannot be blank")
     private String contactNo; 
     
     public UserRequestDTO(String name,String password,String email,String contactNo)
